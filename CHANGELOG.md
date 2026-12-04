@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+* Show the remaining value of an applied fixed-cart coupon in the cart and checkout.
+* Add site-specific employee coupon QR handling to the child theme.
+
 ## [1.0.2] - 2026-02-22
 
 ### Changes

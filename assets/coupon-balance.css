@@ -1,0 +1,44 @@
+.btx-coupon-balance {
+  box-sizing: border-box;
+  width: min(100% - 32px, 960px);
+  margin: 18px auto;
+  padding: 16px 20px;
+  color: #18344d;
+  background: #eef5f8;
+  border: 1px solid #c8d5dd;
+  border-left: 5px solid #c5262f;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(8, 46, 79, .08);
+  font-family: var(--header-footer-font, inherit);
+}
+
+.btx-coupon-balance__heading {
+  display: block;
+  margin-bottom: 4px;
+  color: #0f3b63;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.btx-coupon-balance p {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.btx-coupon-balance .btx-coupon-balance__note {
+  color: #526879;
+  font-size: .88rem;
+}
+
+@media (max-width: 768px) {
+  .btx-coupon-balance {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+    padding: 14px 15px;
+  }
+
+  .btx-coupon-balance p {
+    font-size: .96rem;
+  }
+}

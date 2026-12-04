@@ -11,6 +11,33 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+require_once get_stylesheet_directory() . '/inc/woo/coupon-balance.php';
+require_once get_stylesheet_directory() . '/inc/woo/employee-coupon.php';
+
+add_action('customize_register', function ($wp_customize) {
+    $section = defined('STARSCREAM_CUSTOMIZER_SECTION') ? STARSCREAM_CUSTOMIZER_SECTION : 'beartraxs_colors';
+    $wp_customize->add_setting('popup_store_employee_coupon_code', [
+        'default' => '',
+        'sanitize_callback' => function ($value) {
+            return strtoupper(trim(sanitize_text_field($value)));
+        },
+    ]);
+    $wp_customize->add_control('popup_store_employee_coupon_code', [
+        'label' => 'Employee coupon code',
+        'description' => 'Optional site-specific WooCommerce coupon code used by this site’s event QR link.',
+        'section' => $section,
+        'type' => 'text',
+        'priority' => 4,
+    ]);
+}, 20);
+
+add_action('wp_enqueue_scripts', function () {
+    $css = get_stylesheet_directory() . '/assets/coupon-balance.css';
+    if (file_exists($css)) {
+        wp_enqueue_style('starscream-child-coupon-balance', get_stylesheet_directory_uri() . '/assets/coupon-balance.css', [], filemtime($css));
+    }
+}, 100);
+
 if ( ! defined( 'STARSCREAM_CHILD_VERSION' ) ) {
     define( 'STARSCREAM_CHILD_VERSION', '1.0.0' );
 }
