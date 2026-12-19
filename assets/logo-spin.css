@@ -1,9 +1,9 @@
-/* Scroll-controlled dimensional logo. Only enabled by the preview flag. */
-.bt-spin-scene {
+/* Dimensional hero mark, using the existing cached logo. */
+.bear-hero-art .bt-spin-scene {
   position: relative;
   display: block;
-  perspective: 1100px;
-  isolation: isolate;
+  width: 58%;
+  perspective: 900px;
 }
 .bt-spin-rotor {
   position: relative;
@@ -11,34 +11,33 @@
   transform-style: preserve-3d;
   transform: rotateY(var(--bt-angle, 0deg));
 }
-.bt-spin-rotor > .bt-spin-face {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
+.bear-hero-art .bt-spin-rotor > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  animation: none;
   backface-visibility: hidden;
-  transform: translateZ(5px);
+  filter: none;
 }
-.bt-spin-rotor > .bt-spin-back,
-.bt-spin-rotor > .bt-spin-edge {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
+.bear-hero-art .bt-spin-rotor > .bt-spin-face {
+  transform: translateZ(8px);
+}
+.bear-hero-art .bt-spin-rotor > .bt-spin-edge,
+.bear-hero-art .bt-spin-rotor > .bt-spin-back {
+  position: absolute;
+  inset: 0;
+  height: 100%;
   pointer-events: none;
-  backface-visibility: hidden;
 }
-.bt-spin-back { transform: rotateY(180deg) translateZ(5px); }
-.bt-spin-edge {
+.bear-hero-art .bt-spin-rotor > .bt-spin-edge {
   filter: brightness(0) saturate(100%) invert(34%) sepia(25%) saturate(1031%) hue-rotate(338deg);
 }
-.bt-spin-runway { position: relative; padding-bottom: 480px; }
-.bt-spin-pinned { position: sticky !important; top: 0; }
+.bt-spin-spacer { height: 0; }
+.bt-spin-pinned > .bear-hero { position: sticky; top: 0; z-index: 1; }
+.bt-spin-pinned > .bt-spin-spacer { height: 480px; }
 @media (prefers-reduced-motion: reduce) {
-  .bt-spin-runway { padding-bottom: 0; }
-  .bt-spin-pinned { position: relative !important; }
-  .bt-spin-rotor { transform: none !important; }
-  .bt-spin-edge, .bt-spin-back { display: none !important; }
+  .bt-spin-pinned > .bear-hero { position: relative; }
+  .bt-spin-pinned > .bt-spin-spacer { height: 0; }
+  .bt-spin-rotor { transform: none; }
 }
