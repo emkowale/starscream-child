@@ -1,60 +1,47 @@
-/* Lightweight, two-sided logo extrusion. No external libraries or model downloads. */
+/* Scroll-controlled, two-sided logo with a shallow CSS extrusion. */
 (() => {
   'use strict';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const candidates = [...document.querySelectorAll('img')].filter(img =>
-    /\/bear-traxs\.png(?:[?#]|$)/i.test(img.currentSrc || img.src) &&
-    !img.closest('header, nav, .btx-site-header') &&
-    img.getBoundingClientRect().width > 80
-  ).sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width);
-  const img = candidates[0];
-  if (!img) return;
-  const hero = img.closest('section, .hero, .btx-hero, [class*="hero"]');
-  if (!hero || !hero.parentElement || hero === document.body) return;
+  const art = document.querySelector('.bear-home .bear-hero .bear-hero-art');
+  const face = art && art.querySelector(':scope > img');
+  const hero = art && art.closest('.bear-hero');
+  if (!face || !hero || !hero.parentNode) return;
 
   const scene = document.createElement('span');
   scene.className = 'bt-spin-scene';
   const rotor = document.createElement('span');
   rotor.className = 'bt-spin-rotor';
-  const src = img.currentSrc || img.src;
-  function layer(className, transform) {
-    const copy = document.createElement('img');
-    copy.src = src;
-    copy.alt = '';
-    copy.setAttribute('aria-hidden', 'true');
-    copy.className = className;
-    if (transform) copy.style.transform = transform;
-    rotor.appendChild(copy);
-  }
-  img.parentNode.insertBefore(scene, img);
   scene.appendChild(rotor);
-  for (let z = -4; z <= 4; z += 2) {
-    layer('bt-spin-edge', 'translateZ(' + z + 'px)');
-  }
-  img.classList.add('bt-spin-face');
-  rotor.appendChild(img);
-  layer('bt-spin-back');
+  face.before(scene);
 
-  // Pin only when the entire hero fits within the viewport.
-  let runway = null;
-  if (hero.getBoundingClientRect().height <= innerHeight) {
-    runway = document.createElement('div');
-    runway.className = 'bt-spin-runway';
-    hero.parentNode.insertBefore(runway, hero);
-    runway.appendChild(hero);
-    hero.classList.add('bt-spin-pinned');
+  function copy(className, transform) {
+    const img = document.createElement('img');
+    img.src = face.currentSrc || face.src;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.className = className;
+    img.style.transform = transform;
+    rotor.appendChild(img);
   }
-  let start = 0;
-  let pending = false;
-  let last = -1;
-  const anchor = runway || scene;
-  function measure() {
-    start = anchor.getBoundingClientRect().top + scrollY;
-    schedule();
+  for (let z = -6; z <= 6; z += 2) {
+    copy('bt-spin-edge', 'translateZ(' + z + 'px)');
   }
+  face.classList.add('bt-spin-face');
+  rotor.appendChild(face);
+  copy('bt-spin-back', 'rotateY(180deg) translateZ(8px)');
+
+  const runway = document.createElement('div');
+  runway.className = 'bt-spin-runway';
+  const spacer = document.createElement('div');
+  spacer.className = 'bt-spin-spacer';
+  spacer.setAttribute('aria-hidden', 'true');
+  hero.before(runway);
+  runway.append(hero, spacer);
+
+  let start = 0, distance = 480, pending = false, last = -1;
   function render() {
     pending = false;
-    const progress = Math.max(0, Math.min(1, (scrollY - start) / 480));
+    const progress = Math.max(0, Math.min(1, (scrollY - start) / distance));
     const angle = Math.round(progress * 3600) / 10;
     if (angle !== last) {
       rotor.style.setProperty('--bt-angle', angle + 'deg');
@@ -67,8 +54,13 @@
       requestAnimationFrame(render);
     }
   }
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', measure, { passive: true });
-  addEventListener('load', measure, { once: true });
+  function measure() {
+    runway.classList.toggle('bt-spin-pinned', hero.offsetHeight <= innerHeight);
+    start = runway.getBoundingClientRect().top + scrollY;
+    schedule();
+  }
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', measure, {passive: true});
+  addEventListener('load', measure, {once: true});
   measure();
 })();
