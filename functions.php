@@ -161,3 +161,23 @@ add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mime
 }, 10, 5);
 
 
+
+/**
+ * Opt-in homepage logo motion preview.
+ * Visit the homepage with ?bear-logo-spin=1 on a test deployment.
+ */
+add_action('wp_enqueue_scripts', function () {
+    if (!is_front_page() || !isset($_GET['bear-logo-spin']) ||
+        '1' !== sanitize_text_field(wp_unslash($_GET['bear-logo-spin']))) {
+        return;
+    }
+    $dir = get_stylesheet_directory();
+    $url = get_stylesheet_directory_uri();
+    $css = $dir . '/assets/logo-spin.css';
+    $js = $dir . '/assets/logo-spin.js';
+    if (!is_file($css) || !is_file($js)) {
+        return;
+    }
+    wp_enqueue_style('bt-logo-spin', $url . '/assets/logo-spin.css', [], filemtime($css));
+    wp_enqueue_script('bt-logo-spin', $url . '/assets/logo-spin.js', [], filemtime($js), true);
+}, 100);
